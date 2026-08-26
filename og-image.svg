@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <radialGradient id="bgGrad" cx="50%" cy="40%" r="60%" fx="50%" fy="40%">
+      <stop offset="0%" stop-color="#0a211a" />
+      <stop offset="100%" stop-color="#020605" />
+    </radialGradient>
+    
+    <!-- Text Gradient for "but better." -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4ae3b5" />
+      <stop offset="100%" stop-color="#38c7b8" />
+    </linearGradient>
+
+    <style>
+      .font-sans { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      .text-white { fill: #ffffff; }
+      .text-gray { fill: #9ca3af; }
+      .text-mint { fill: #4ae3b5; }
+      .text-dark { fill: #022c22; }
+      .font-bold { font-weight: 700; }
+      .font-extrabold { font-weight: 800; }
+      .font-medium { font-weight: 500; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="700" fill="url(#bgGrad)" />
+
+  <!-- ==================== HEADER ==================== -->
+  <g transform="translate(40, 30)">
+    <!-- Logo Icon -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="12" height="12" rx="3" fill="#4ae3b5" />
+      <rect x="16" y="0" width="12" height="12" rx="3" fill="#4ae3b5" opacity="0.8" />
+      <rect x="0" y="16" width="12" height="12" rx="3" fill="#4ae3b5" opacity="0.9" />
+      <rect x="16" y="16" width="12" height="12" rx="3" fill="#4ae3b5" opacity="0.6" />
+    </g>
+    <!-- Logo Text -->
+    <text x="40" y="21" class="font-sans font-bold text-white" font-size="22">Qraft</text>
+  </g>
+
+  <!-- Navigation Links -->
+  <g transform="translate(450, 50)">
+    <text x="0" y="0" class="font-sans font-medium text-gray" font-size="15">Generator</text>
+    <text x="100" y="0" class="font-sans font-medium text-gray" font-size="15">Features</text>
+  </g>
+
+  <!-- Right Header Elements -->
+  <g transform="translate(940, 35)">
+    <!-- Status Indicator -->
+    <circle cx="0" cy="11" r="4" fill="#4ae3b5" />
+    <text x="12" y="16" class="font-sans font-medium text-gray" font-size="14">100% Local</text>
+    
+    <!-- Create QR Button -->
+    <g transform="translate(90, -5)">
+      <rect width="100" height="36" rx="8" fill="#13241f" stroke="#1f382e" stroke-width="1" />
+      <text x="50" y="22" class="font-sans font-medium text-white" font-size="14" text-anchor="middle">Create QR</text>
+    </g>
+  </g>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  
+  <!-- Badge -->
+  <g transform="translate(600, 180)">
+    <rect x="-95" y="-16" width="190" height="32" rx="16" fill="#06261f" stroke="#164e3c" stroke-width="1" />
+    <!-- Sparkle Icon -->
+    <path d="M-72 0 L-70 -4 L-66 -6 L-70 -8 L-72 -12 L-74 -8 L-78 -6 L-74 -4 Z" fill="#4ae3b5" />
+    <text x="-55" y="4" class="font-sans font-medium text-white" font-size="13">Fast. Private. Beautiful.</text>
+  </g>
+
+  <!-- Main Heading -->
+  <g transform="translate(600, 310)" text-anchor="middle">
+    <text class="font-sans font-extrabold text-white" font-size="96" letter-spacing="-0.04em">QR codes,</text>
+    <text y="90" class="font-sans font-extrabold" fill="url(#textGrad)" font-size="96" letter-spacing="-0.04em">but better.</text>
+  </g>
+
+  <!-- Subheading -->
+  <g transform="translate(600, 470)" text-anchor="middle" class="font-sans text-gray" font-size="18">
+    <text y="0">Create professional QR codes in seconds. Customize every detail and download</text>
+    <text y="28">instantly — right from your browser.</text>
+  </g>
+
+  <!-- Call to Action Buttons -->
+  <g transform="translate(600, 545)">
+    <!-- Primary Button -->
+    <g transform="translate(-165, 0)">
+      <rect width="150" height="52" rx="12" fill="#4ae3b5" />
+      <text x="75" y="31" class="font-sans font-bold text-dark" font-size="16" text-anchor="middle">Start creating →</text>
+    </g>
+    
+    <!-- Secondary Button -->
+    <g transform="translate(15, 0)">
+      <rect width="150" height="52" rx="12" fill="#0f1f1a" stroke="#1a352a" stroke-width="1.5" />
+      <text x="75" y="31" class="font-sans font-bold text-gray" font-size="16" text-anchor="middle">Explore features</text>
+    </g>
+  </g>
+
+  <!-- Feature Checkmarks -->
+  <g transform="translate(600, 640)" class="font-sans font-medium" font-size="14" text-anchor="middle">
+    <g transform="translate(-110, 0)">
+      <path d="M-45 -4 L-42 -1 L-35 -8" fill="none" stroke="#4ae3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" fill="#6b7280">No account</text>
+    </g>
+    <g transform="translate(0, 0)">
+      <path d="M-45 -4 L-42 -1 L-35 -8" fill="none" stroke="#4ae3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" fill="#6b7280">No tracking</text>
+    </g>
+    <g transform="translate(110, 0)">
+      <path d="M-45 -4 L-42 -1 L-35 -8" fill="none" stroke="#4ae3b5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="0" fill="#6b7280">No uploads</text>
+    </g>
+  </g>
+</svg>
