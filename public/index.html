@@ -1,434 +1,320 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qraft — Modern QR Code Generator</title>
+  <meta name="description" content="Create beautiful, customizable QR codes instantly in your browser. Private, fast, and completely local." />
+  <meta name="theme-color" content="#0b0d14" />
 
-    <title>Qraft — Modern QR Code Generator</title>
-    <meta
-      name="description"
-      content="Create beautiful, customizable QR codes instantly in your browser. Private, fast, and completely local."
-    />
-    <meta name="theme-color" content="#08080c" />
+  <meta property="og:title" content="Qraft — Modern QR Code Generator" />
+  <meta property="og:description" content="Create beautiful, customizable QR codes instantly in your browser. Private, fast, and completely local." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://qraftgo.web.app" />
+  <meta property="og:image" content="https://qraftgo.web.app/og-image.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Qraft — Modern QR Code Generator" />
+  <meta name="twitter:description" content="Create beautiful, customizable QR codes instantly in your browser. Private, fast, and completely local." />
+  <meta name="twitter:image" content="https://qraftgo.web.app/og-image.svg" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
 
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+<body>
+  <div class="app">
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span>Qraft</span>
+      </a>
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <link rel="stylesheet" href="style.css" />
-  </head>
+      <div class="nav-links">
+        <a href="#generator">Generator</a>
+        <a href="#features">Features</a>
+      </div>
 
-  <body>
-    <div class="page-glow glow-one"></div>
-    <div class="page-glow glow-two"></div>
+      <div class="nav-right">
+        <span class="local-status" aria-label="Local processing">
+          <span class="status-dot"></span>
+          100% Local
+        </span>
+        <button class="nav-button" id="navGenerate" type="button" aria-label="Jump to QR code generator">
+          Create QR
+        </button>
+      </div>
+    </nav>
 
-    <div class="app">
-      <nav class="navbar">
-        <a href="#" class="logo">
-          <span class="logo-mark">
-            <i></i>
-            <i></i>
-            <i></i>
-            <i></i>
-          </span>
-
-          <span>Qraft</span>
-        </a>
-
-        <div class="nav-links">
-          <a href="#generator">Generator</a>
-          <a href="#features">Features</a>
+    <section class="hero">
+      <div class="hero-split">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="spark" aria-hidden="true">◆</span>
+            Fast. Private. Local.
+          </div>
+          <h1>
+            QR codes that
+            <span>just work.</span>
+          </h1>
+          <p>
+            Type a URL, text, email, or phone number. Get a scannable QR code
+            instantly. No uploads, no tracking, no account.
+          </p>
+          <div class="hero-actions">
+            <a href="#generator" class="hero-button primary">
+              Start creating
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#features" class="hero-button secondary">
+              Explore features
+            </a>
+          </div>
+          <div class="hero-note">
+            <span class="note-item">No account</span>
+            <span class="note-divider" aria-hidden="true"></span>
+            <span class="note-item">No tracking</span>
+            <span class="note-divider" aria-hidden="true"></span>
+            <span class="note-item">No uploads</span>
+          </div>
         </div>
 
-        <div class="nav-right">
-          <span class="local-status">
-            <span></span>
-            100% Local
-          </span>
-
-          <button
-            class="nav-button"
-            id="navGenerate"
-            type="button"
-            aria-label="Jump to QR code generator"
-          >
-            Create QR
-          </button>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="qr-showcase" id="heroQr"></div>
         </div>
-      </nav>
+      </div>
+    </section>
 
-      <section class="hero">
-        <div class="hero-pill">
-          <span class="spark">✦</span>
-          Fast. Private. Beautiful.
+    <section class="generator-wrapper" id="generator">
+      <div class="generator-top">
+        <div>
+          <div class="section-kicker">QR Generator</div>
+          <h2>
+            Build your
+            <span>perfect code.</span>
+          </h2>
         </div>
-
-        <h1>
-          QR codes,
-          <span>but better.</span>
-        </h1>
-
-        <p>
-          Create professional QR codes in seconds. Customize every detail and
-          download instantly — right from your browser.
-        </p>
-
-        <div class="hero-actions">
-          <a href="#generator" class="hero-button primary">
-            Start creating
-            <span>→</span>
-          </a>
-
-          <a href="#features" class="hero-button secondary">
-            Explore features
-          </a>
-        </div>
-
-        <div class="hero-note">
-          <span>✓</span> No account <span>✓</span> No tracking <span>✓</span> No
-          uploads
-        </div>
-      </section>
-
-      <section class="generator-wrapper" id="generator">
-        <div class="generator-top">
+        <div class="generator-security">
+          <div class="shield" aria-hidden="true">
+            <span class="status-dot"></span>
+          </div>
           <div>
-            <div class="section-kicker">QR GENERATOR</div>
-
-            <h2>
-              Build your
-              <span>perfect code.</span>
-            </h2>
-          </div>
-
-          <div class="generator-security">
-            <div class="shield">✓</div>
-
-            <div>
-              <strong>Private by default</strong>
-              <small>Everything runs locally</small>
-            </div>
+            <strong>Private by default</strong>
+            <small>Everything runs in your browser</small>
           </div>
         </div>
+      </div>
 
-        <div class="workspace">
-          <div class="editor">
-            <div class="type-tabs">
-              <button class="type-tab active" data-type="url">
-                <span>↗</span>
-                URL
-              </button>
+      <div class="workspace">
+        <div class="editor">
+          <div class="type-tabs" role="tablist" aria-label="QR code type">
+            <button class="type-tab active" data-type="url" role="tab" aria-selected="true" aria-controls="url-panel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              URL
+            </button>
+            <button class="type-tab" data-type="text" role="tab" aria-selected="false" aria-controls="text-panel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+              Text
+            </button>
+            <button class="type-tab" data-type="email" role="tab" aria-selected="false" aria-controls="email-panel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+              Email
+            </button>
+            <button class="type-tab" data-type="phone" role="tab" aria-selected="false" aria-controls="phone-panel">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Phone
+            </button>
+          </div>
 
-              <button class="type-tab" data-type="text">
-                <span>T</span>
-                Text
-              </button>
-
-              <button class="type-tab" data-type="email">
-                <span>@</span>
-                Email
-              </button>
-
-              <button class="type-tab" data-type="phone">
-                <span>⌕</span>
-                Phone
-              </button>
+          <div class="input-section">
+            <div class="field-header">
+              <label id="inputLabel">Website URL</label>
+              <span id="charCount">0 / 2000</span>
             </div>
-
-            <div class="input-section">
-              <div class="field-header">
-                <label id="inputLabel"> Website URL </label>
-
-                <span id="charCount"> 0 / 2000 </span>
-              </div>
-
-              <textarea
-                id="qrText"
-                aria-label="QR code content"
-                placeholder="https://yourwebsite.com"
-                maxlength="2000"
-                spellcheck="false"
-              ></textarea>
-
-              <div class="input-hint">
-                <span>⌘</span>
-                Your data never leaves this device.
-              </div>
-            </div>
-
-            <div class="customize-section">
-              <div class="customize-header">
-                <div>
-                  <div class="section-title">Appearance</div>
-
-                  <div class="section-subtitle">Make it yours</div>
-                </div>
-              </div>
-
-              <div class="color-row">
-                <div class="color-picker-card">
-                  <span class="color-label"> Foreground </span>
-
-                  <div class="color-picker">
-                    <input
-                      type="color"
-                      id="foregroundColor"
-                      aria-label="QR foreground color"
-                      value="#7c5cff"
-                    />
-
-                    <span id="foregroundValue"> #7C5CFF </span>
-                  </div>
-                </div>
-
-                <div class="color-picker-card">
-                  <span class="color-label"> Background </span>
-
-                  <div class="color-picker">
-                    <input
-                      type="color"
-                      id="backgroundColor"
-                      aria-label="QR background color"
-                      value="#ffffff"
-                    />
-
-                    <span id="backgroundValue"> #FFFFFF </span>
-                  </div>
-                </div>
-              </div>
-
-              <div class="preset-title">Quick colors</div>
-
-              <div class="presets">
-                <button
-                  class="preset active"
-                  data-color="#7c5cff"
-                  style="--preset: #7c5cff"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#111827"
-                  style="--preset: #111827"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#2563eb"
-                  style="--preset: #2563eb"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#0891b2"
-                  style="--preset: #0891b2"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#059669"
-                  style="--preset: #059669"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#db2777"
-                  style="--preset: #db2777"
-                ></button>
-
-                <button
-                  class="preset"
-                  data-color="#ea580c"
-                  style="--preset: #ea580c"
-                ></button>
-              </div>
-            </div>
-
-            <!-- SIZE -->
-            <div class="size-section">
-              <div class="field-header">
-                <label>QR size</label>
-
-                <span id="sizeValue"> 320 px </span>
-              </div>
-
-              <input
-                type="range"
-                id="qrSize"
-                aria-label="QR code size"
-                min="180"
-                max="500"
-                value="320"
-              />
-
-              <div class="range-labels">
-                <span>Small</span>
-                <span>Large</span>
-              </div>
-            </div>
-
-            <div class="editor-actions">
-              <button class="clear-button" id="clearBtn">Reset</button>
-
-              <button class="download-button" id="downloadBtn" disabled>
-                <span>↓</span>
-                Download PNG
-              </button>
+            <textarea
+              id="qrText"
+              aria-label="QR code content"
+              placeholder="https://yourwebsite.com"
+              maxlength="2000"
+              spellcheck="false"
+            ></textarea>
+            <div class="input-hint">
+              <kbd>⌘</kbd>
+              <span>Your data never leaves this device.</span>
             </div>
           </div>
 
-          <div class="preview-area">
-            <div class="preview-top">
+          <div class="customize-section">
+            <div class="customize-header">
               <div>
-                <span class="preview-label"> LIVE PREVIEW </span>
-
-                <h3>Your QR code</h3>
+                <div class="section-title">Appearance</div>
+                <div class="section-subtitle">Make it yours</div>
               </div>
-
-              <button class="copy-button" id="copyBtn" disabled>
-                <span>▣</span>
-                Copy
-              </button>
             </div>
 
-            <div class="qr-canvas" id="qrStage">
-              <div class="canvas-glow"></div>
-
-              <div class="empty-state" id="emptyState">
-                <div class="empty-qr">
-                  <div></div>
-                  <div></div>
-                  <div></div>
-                  <div></div>
-                </div>
-
-                <strong> Your QR appears here </strong>
-
-                <span> Enter a URL or text to get started </span>
-              </div>
-
-              <div id="qrcode"></div>
-            </div>
-
-            <div class="preview-bottom">
-              <div class="scan-info">
-                <span class="check">✓</span>
-
-                <div>
-                  <strong>Scan-ready</strong>
-                  <small>High error correction</small>
+            <div class="color-row">
+              <div class="color-picker-card">
+                <span class="color-label">Foreground</span>
+                <div class="color-picker">
+                  <input type="color" id="foregroundColor" aria-label="QR foreground color" value="#1a1a2e" />
+                  <span id="foregroundValue">#1A1A2E</span>
                 </div>
               </div>
+              <div class="color-picker-card">
+                <span class="color-label">Background</span>
+                <div class="color-picker">
+                  <input type="color" id="backgroundColor" aria-label="QR background color" value="#ffffff" />
+                  <span id="backgroundValue">#FFFFFF</span>
+                </div>
+              </div>
+            </div>
 
-              <div class="format">PNG · High quality</div>
+            <div class="preset-title">Quick colors</div>
+            <div class="presets" role="group" aria-label="Color presets">
+              <button class="preset active" data-color="#1a1a2e" style="--preset: #1a1a2e" aria-label="Dark navy" aria-pressed="true"></button>
+              <button class="preset" data-color="#0b0d14" style="--preset: #0b0d14" aria-label="Near black" aria-pressed="false"></button>
+              <button class="preset" data-color="#2563eb" style="--preset: #2563eb" aria-label="Blue" aria-pressed="false"></button>
+              <button class="preset" data-color="#0891b2" style="--preset: #0891b2" aria-label="Cyan" aria-pressed="false"></button>
+              <button class="preset" data-color="#059669" style="--preset: #059669" aria-label="Emerald" aria-pressed="false"></button>
+              <button class="preset" data-color="#dc2626" style="--preset: #dc2626" aria-label="Red" aria-pressed="false"></button>
+              <button class="preset" data-color="#ea580c" style="--preset: #ea580c" aria-label="Orange" aria-pressed="false"></button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section class="features" id="features">
-        <div class="features-heading">
-          <div>
-            <div class="section-kicker">WHY QRAFT</div>
-
-            <h2>
-              Simple on the surface.
-              <span>Powerful underneath.</span>
-            </h2>
+          <div class="size-section">
+            <div class="field-header">
+              <label>QR size</label>
+              <span id="sizeValue">320 px</span>
+            </div>
+            <input type="range" id="qrSize" aria-label="QR code size" min="180" max="500" value="320" />
+            <div class="range-labels">
+              <span>Small</span>
+              <span>Large</span>
+            </div>
           </div>
 
-          <p>Everything you need to create QR codes that actually look good.</p>
+          <div class="editor-actions">
+            <button class="clear-button" id="clearBtn" type="button">Reset</button>
+            <button class="download-button" id="downloadBtn" disabled type="button">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              Download PNG
+            </button>
+          </div>
         </div>
 
-        <div class="feature-grid">
-          <article class="feature-card purple">
-            <div class="feature-icon">✦</div>
+        <div class="preview-area">
+          <div class="preview-top">
+            <div>
+              <span class="preview-label">Live preview</span>
+              <h3>Your QR code</h3>
+            </div>
+            <button class="copy-button" id="copyBtn" disabled type="button" aria-label="Copy QR code to clipboard">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy
+            </button>
+          </div>
 
-            <h3>Instant generation</h3>
+          <div class="qr-canvas" id="qrStage">
+            <div class="empty-state" id="emptyState">
+              <div class="empty-qr" aria-hidden="true">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+              </div>
+              <strong>Your QR appears here</strong>
+              <span>Enter a URL or text to get started</span>
+            </div>
+            <div id="qrcode" aria-live="polite"></div>
+          </div>
 
-            <p>
-              Your QR code updates as you type. No waiting, no loading screens.
-            </p>
-
-            <div class="feature-line"></div>
-          </article>
-
-          <article class="feature-card blue">
-            <div class="feature-icon">◈</div>
-
-            <h3>Fully customizable</h3>
-
-            <p>
-              Choose colors and sizing to match your brand or personal style.
-            </p>
-
-            <div class="feature-line"></div>
-          </article>
-
-          <article class="feature-card green">
-            <div class="feature-icon">⌁</div>
-
-            <h3>Private by design</h3>
-
-            <p>Nothing gets uploaded. Your data stays inside your browser.</p>
-
-            <div class="feature-line"></div>
-          </article>
+          <div class="preview-bottom">
+            <div class="scan-info" id="scanInfo" aria-hidden="true">
+              <span class="check">
+                <span class="status-dot"></span>
+              </div>
+              <div>
+                <strong>Scan-ready</strong>
+                <small>High error correction</small>
+              </div>
+            </div>
+            <div class="format">PNG · High quality</div>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <footer>
-        <div class="footer-info">
-          <span>
-            <i class="fas fa-lock"></i>
-            Your data never leaves your browser
-          </span>
-
-          <span class="footer-dot">•</span>
-
-          <span>Private by design</span>
-
-          <span class="footer-dot">•</span>
-
-          <span>© Sad Ibna Forid. All Rights Reserved</span>
+    <section class="features" id="features">
+      <div class="features-heading">
+        <div>
+          <div class="section-kicker">Why Qraft</div>
+          <h2>
+            Simple on the surface.
+            <span>Powerful underneath.</span>
+          </h2>
         </div>
+        <p>Everything you need to create QR codes that actually scan.</p>
+      </div>
 
-        <div class="developer-links">
-          <a
-            href="https://linkedin.com/in/sadudoy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fab fa-linkedin"></i>
-            LinkedIn
-          </a>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+          </div>
+          <h3>Instant generation</h3>
+          <p>Your QR code updates as you type. No waiting, no loading screens, no server round-trips.</p>
+        </article>
 
-          <a
-            href="https://github.com/sadudoy"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fab fa-github"></i>
-            GitHub
-          </a>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+          </div>
+          <h3>Fully customizable</h3>
+          <p>Choose foreground and background colors, pick from presets, and set exact pixel dimensions.</p>
+        </article>
 
-          <a href="mailto:sadudoy29@gmail.com">
-            <i class="fas fa-envelope"></i>
-            Email
-          </a>
-        </div>
-      </footer>
-    </div>
+        <article class="feature-card">
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+          </div>
+          <h3>Private by design</h3>
+          <p>Nothing gets uploaded. Your data stays in your browser — no servers, no logs, no tracking.</p>
+        </article>
+      </div>
+    </section>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+    <footer>
+      <div class="footer-info">
+        <span>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8"></path><path d="M12 17v4"></path></svg>
+          Your data never leaves your browser
+        </span>
+        <span class="footer-dot" aria-hidden="true">•</span>
+        <span>Private by design</span>
+        <span class="footer-dot" aria-hidden="true">•</span>
+        <span>© Sad Ibna Forid. All Rights Reserved</span>
+      </div>
+      <div class="developer-links">
+        <a href="https://linkedin.com/in/sadudoy" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          LinkedIn
+        </a>
+        <a href="https://github.com/sadudoy" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          GitHub
+        </a>
+        <a href="mailto:sadudoy29@gmail.com" aria-label="Email">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+          Email
+        </a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
 </html>

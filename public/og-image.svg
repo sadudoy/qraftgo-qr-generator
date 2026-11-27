@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#060b0a"/>
+      <stop offset="100%" style="stop-color:#0c1613"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="50%" style="stop-color:#2dd4bf"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.08"/>
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:0"/>
+    </radialGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="12" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <filter id="glowFilter">
+      <feGaussianBlur stdDeviation="40" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+
+  <!-- Glow effects -->
+  <circle cx="400" cy="315" r="350" fill="url(#glow)" filter="url(#glowFilter)"/>
+  <circle cx="800" cy="315" r="250" fill="url(#glow)" filter="url(#glowFilter)" opacity="0.5"/>
+
+  <!-- Subtle grid -->
+  <g opacity="0.03">
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#5eead4" stroke-width="0.5"/>
+    </pattern>
+    <rect width="1200" height="630" fill="url(#grid)"/>
+  </g>
+
+  <!-- Logo area - left side -->
+  <g>
+    <!-- Card container reflecting the reference design -->
+    <rect x="40" y="165" width="280" height="300" rx="24" fill="rgba(255,255,255,0.01)" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+    
+    <!-- Localized background glow inside the card -->
+    <circle cx="180" cy="315" r="140" fill="rgba(16,185,129,0.06)" filter="url(#glowFilter)"/>
+
+    <!-- Group for Icon and Text arranged horizontally -->
+    <g transform="translate(60, 267)">
+      <!-- Main logo square -->
+      <rect x="0" y="0" width="96" height="96" rx="24" fill="url(#logoGrad)" filter="url(#shadow)"/>
+
+      <!-- Logo pattern (matching the provided images exactly) -->
+      <rect x="20" y="20" width="24" height="24" rx="6" fill="white"/>
+      <rect x="52" y="20" width="24" height="24" rx="6" fill="white" opacity="0.6"/>
+      <rect x="20" y="52" width="24" height="24" rx="6" fill="white" opacity="0.6"/>
+      <rect x="52" y="52" width="24" height="24" rx="6" fill="white"/> <!-- Bottom-right is solid white -->
+
+      <!-- Brand name positioned beside the logo -->
+      <text x="124" y="68" font-family="'Space Grotesk', sans-serif" font-size="52" font-weight="700" fill="white" letter-spacing="-1">
+        Qraft
+      </text>
+    </g>
+  </g>
+
+  <!-- Divider line -->
+  <line x1="340" y1="120" x2="340" y2="510" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+  <!-- Content - right side -->
+  <g transform="translate(400, 140)">
+    <!-- Badge -->
+    <rect x="0" y="0" width="140" height="28" rx="14" fill="rgba(16,185,129,0.08)" stroke="rgba(16,185,129,0.15)" stroke-width="1"/>
+    <text x="70" y="19" font-family="'Inter', sans-serif" font-size="11" font-weight="600" fill="#34d399" text-anchor="middle" letter-spacing="0.5">
+      ✦ FAST · PRIVATE
+    </text>
+
+    <!-- Main heading -->
+    <text x="0" y="80" font-family="'Inter', sans-serif" font-size="56" font-weight="800" fill="#edf5f2" letter-spacing="-2">
+      QR codes,
+    </text>
+    <text x="0" y="142" font-family="'Inter', sans-serif" font-size="56" font-weight="800" fill="url(#textGrad)" letter-spacing="-2">
+      but better.
+    </text>
+
+    <!-- Description -->
+    <text x="0" y="190" font-family="'Inter', sans-serif" font-size="17" fill="#8ba39a" letter-spacing="-0.3">
+      Create professional QR codes in seconds.
+    </text>
+    <text x="0" y="216" font-family="'Inter', sans-serif" font-size="17" fill="#8ba39a" letter-spacing="-0.3">
+      Customize every detail and download instantly.
+    </text>
+
+    <!-- Feature tags -->
+    <g transform="translate(0, 260)">
+      <!-- No account -->
+      <rect x="0" y="0" width="96" height="32" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="14" y="21" font-family="'Inter', sans-serif" font-size="12" fill="#34d399" font-weight="500">✓ No account</text>
+
+      <!-- No tracking -->
+      <rect x="106" y="0" width="96" height="32" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="120" y="21" font-family="'Inter', sans-serif" font-size="12" fill="#34d399" font-weight="500">✓ No tracking</text>
+
+      <!-- No uploads -->
+      <rect x="212" y="0" width="92" height="32" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+      <text x="226" y="21" font-family="'Inter', sans-serif" font-size="12" fill="#34d399" font-weight="500">✓ No uploads</text>
+    </g>
+
+    <!-- Privacy badge -->
+    <g transform="translate(0, 325)">
+      <circle cx="8" cy="8" r="4" fill="#34d399" opacity="0.8">
+        <animate attributeName="opacity" values="0.8;0.3;0.8" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <text x="20" y="12" font-family="'Inter', sans-serif" font-size="13" fill="#4d625b" font-weight="500">
+        100% Local — Your data never leaves your browser
+      </text>
+    </g>
+  </g>
+
+  <!-- Bottom bar -->
+  <g transform="translate(0, 580)">
+    <line x1="100" y1="0" x2="1100" y2="0" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+
+    <!-- Left: domain -->
+    <text x="100" y="30" font-family="'Inter', sans-serif" font-size="13" fill="#4d625b" font-weight="500">
+      qraftgo.web.app
+    </text>
+
+    <!-- Right: made with -->
+    <text x="1100" y="30" font-family="'Inter', sans-serif" font-size="12" fill="#4d625b" text-anchor="end">
+      Made with ✦
+    </text>
+  </g>
+
+  <!-- Decorative corner elements -->
+  <rect x="40" y="40" width="20" height="2" rx="1" fill="rgba(16,185,129,0.3)"/>
+  <rect x="40" y="44" width="2" height="16" rx="1" fill="rgba(16,185,129,0.2)"/>
+
+  <rect x="1140" y="40" width="20" height="2" rx="1" fill="rgba(16,185,129,0.3)" transform="rotate(0 1140 40)"/>
+  <rect x="1158" y="40" width="2" height="16" rx="1" fill="rgba(16,185,129,0.2)"/>
+
+  <rect x="40" y="572" width="20" height="2" rx="1" fill="rgba(16,185,129,0.3)"/>
+  <rect x="40" y="574" width="2" height="16" rx="1" fill="rgba(16,185,129,0.2)"/>
+
+  <rect x="1140" y="572" width="20" height="2" rx="1" fill="rgba(16,185,129,0.3)"/>
+  <rect x="1158" y="574" width="2" height="16" rx="1" fill="rgba(16,185,129,0.2)"/>
+</svg>

@@ -3,28 +3,22 @@ const qrcodeContainer = document.getElementById("qrcode");
 const emptyState = document.getElementById("emptyState");
 
 const foregroundColor = document.getElementById("foregroundColor");
-
 const backgroundColor = document.getElementById("backgroundColor");
-
 const foregroundValue = document.getElementById("foregroundValue");
-
 const backgroundValue = document.getElementById("backgroundValue");
 
 const qrSize = document.getElementById("qrSize");
-
 const sizeValue = document.getElementById("sizeValue");
 
 const charCount = document.getElementById("charCount");
 
 const downloadBtn = document.getElementById("downloadBtn");
-
 const copyBtn = document.getElementById("copyBtn");
-
 const clearBtn = document.getElementById("clearBtn");
-
 const navGenerate = document.getElementById("navGenerate");
-
 const inputLabel = document.getElementById("inputLabel");
+
+const heroQr = document.getElementById("heroQr");
 
 let qrCode = null;
 let debounceTimer = null;
@@ -35,17 +29,14 @@ const typeConfig = {
     label: "Website URL",
     placeholder: "https://yourwebsite.com",
   },
-
   text: {
     label: "Text",
     placeholder: "Write anything you want...",
   },
-
   email: {
     label: "Email address",
     placeholder: "hello@example.com",
   },
-
   phone: {
     label: "Phone number",
     placeholder: "+1 555 123 4567",
@@ -78,36 +69,30 @@ function generateQRCode() {
 
   qrCode = new QRCode(qrcodeContainer, {
     text: encodedText,
-
     width: size,
     height: size,
-
     colorDark: foregroundColor.value,
-
     colorLight: backgroundColor.value,
-
     correctLevel: QRCode.CorrectLevel.H,
   });
 
   emptyState.style.display = "none";
-
   qrcodeContainer.style.display = "block";
 
   downloadBtn.disabled = false;
   copyBtn.disabled = false;
+
+  document.getElementById("scanInfo").hidden = false;
 }
 
 function clearQRCode(resetInput = true) {
   qrCode = null;
-
   qrcodeContainer.innerHTML = "";
-
   qrcodeContainer.style.display = "none";
-
   emptyState.style.display = "flex";
-
   downloadBtn.disabled = true;
   copyBtn.disabled = true;
+  document.getElementById("scanInfo").hidden = true;
 
   if (resetInput) {
     qrText.value = "";
@@ -126,13 +111,11 @@ function updateSize() {
 
 function updateColors() {
   foregroundValue.textContent = foregroundColor.value.toUpperCase();
-
   backgroundValue.textContent = backgroundColor.value.toUpperCase();
 }
 
 function scheduleGeneration() {
   clearTimeout(debounceTimer);
-
   debounceTimer = setTimeout(generateQRCode, 180);
 }
 
@@ -145,24 +128,18 @@ function downloadQRCode() {
 
   if (!canvas) {
     showToast("Unable to create image");
-
     return;
   }
 
   const margin = 36;
 
   const finalCanvas = document.createElement("canvas");
-
   finalCanvas.width = canvas.width + margin * 2;
-
   finalCanvas.height = canvas.height + margin * 2;
 
   const ctx = finalCanvas.getContext("2d");
-
   ctx.fillStyle = backgroundColor.value;
-
   ctx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
-
   ctx.drawImage(canvas, margin, margin);
 
   finalCanvas.toBlob((blob) => {
@@ -171,19 +148,12 @@ function downloadQRCode() {
     }
 
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
-
     link.href = url;
-
     link.download = `qraft-${Date.now()}.png`;
-
     document.body.appendChild(link);
-
     link.click();
-
     link.remove();
-
     URL.revokeObjectURL(url);
 
     showToast("QR code downloaded");
@@ -218,6 +188,30 @@ async function copyQRCode() {
   }
 }
 
+function initHeroQR() {
+  if (!heroQr) return;
+
+  const sampleUrl = "https://qraftgo.web.app";
+  heroQr.innerHTML = "";
+
+  new QRCode(heroQr, {
+    text: sampleUrl,
+    width: 300,
+    height: 300,
+    colorDark: "#0b0d14",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H,
+  });
+
+  const canvas = heroQr.querySelector("canvas");
+  if (canvas) {
+    canvas.style.width = "100%";
+    canvas.style.height = "100%";
+    canvas.style.objectFit = "contain";
+    canvas.style.borderRadius = "10px";
+  }
+}
+
 document.querySelectorAll(".type-tab").forEach((button) => {
   button.addEventListener("click", () => {
     document
@@ -231,9 +225,7 @@ document.querySelectorAll(".type-tab").forEach((button) => {
     const config = typeConfig[currentType];
 
     inputLabel.textContent = config.label;
-
     qrText.placeholder = config.placeholder;
-
     qrText.focus();
 
     scheduleGeneration();
@@ -249,44 +241,36 @@ document.querySelectorAll(".preset").forEach((preset) => {
     preset.classList.add("active");
 
     foregroundColor.value = preset.dataset.color;
-
     updateColors();
-
     scheduleGeneration();
   });
 });
 
 qrText.addEventListener("input", () => {
   updateCharacterCount();
-
   scheduleGeneration();
 });
 
 foregroundColor.addEventListener("input", () => {
   updateColors();
-
   scheduleGeneration();
 });
 
 backgroundColor.addEventListener("input", () => {
   updateColors();
-
   scheduleGeneration();
 });
 
 qrSize.addEventListener("input", () => {
   updateSize();
-
   scheduleGeneration();
 });
 
 downloadBtn.addEventListener("click", downloadQRCode);
-
 copyBtn.addEventListener("click", copyQRCode);
 
 clearBtn.addEventListener("click", () => {
   qrText.value = "";
-
   currentType = "url";
 
   document
@@ -296,13 +280,10 @@ clearBtn.addEventListener("click", () => {
   document.querySelector('.type-tab[data-type="url"]').classList.add("active");
 
   inputLabel.textContent = typeConfig.url.label;
-
   qrText.placeholder = typeConfig.url.placeholder;
 
-  foregroundColor.value = "#7c5cff";
-
+  foregroundColor.value = "#1a1a2e";
   backgroundColor.value = "#ffffff";
-
   qrSize.value = "320";
 
   updateColors();
@@ -312,10 +293,9 @@ clearBtn.addEventListener("click", () => {
     .querySelectorAll(".preset")
     .forEach((item) => item.classList.remove("active"));
 
-  document.querySelector(".preset").classList.add("active");
+  document.querySelector('.preset[data-color="#1a1a2e"]').classList.add("active");
 
   clearQRCode();
-
   qrText.focus();
 });
 
@@ -334,14 +314,11 @@ function showToast(message) {
 
   if (!toast) {
     toast = document.createElement("div");
-
     toast.className = "toast";
-
     document.body.appendChild(toast);
   }
 
   toast.textContent = message;
-
   toast.classList.add("show");
 
   clearTimeout(toastTimer);
@@ -354,17 +331,13 @@ function showToast(message) {
 document.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
     event.preventDefault();
-
     clearTimeout(debounceTimer);
-
     generateQRCode();
   }
 });
 
 updateCharacterCount();
-
 updateColors();
-
 updateSize();
-
 clearQRCode(false);
+initHeroQR();
